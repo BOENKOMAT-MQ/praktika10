@@ -1,0 +1,41 @@
+digraph ClassDiagram {
+    rankdir=TB;
+    node [shape=record, fontname="Arial"];
+    
+    DeliveryStrategy [label="{<<interface>>\nDeliveryStrategy|{
+        |+calculateCost(double): double\l
+        +isValid(double): boolean\l
+        +getDescription(): String\l
+    }}"];
+    
+    PickupDelivery [label="{PickupDelivery|{
+        |+calculateCost(double): double\l
+        +isValid(double): boolean\l
+        +getDescription(): String\l
+    }}"];
+    
+    CourierDelivery [label="{CourierDelivery|{
+        |+calculateCost(double): double\l
+        +isValid(double): boolean\l
+        +getDescription(): String\l
+    }}"];
+    
+    ExpressDelivery [label="{ExpressDelivery|{
+        |+calculateCost(double): double\l
+        +isValid(double): boolean\l
+        +getDescription(): String\l
+    }}"];
+    
+    DeliveryFactory [label="{DeliveryFactory|{
+        |+create(DeliveryType): DeliveryStrategy\l
+    }}"];
+    
+    DeliveryType [label="{DeliveryType|PICKUP\lCOURIER\lEXPRESS\l}"];
+
+    PickupDelivery -> DeliveryStrategy [style=dashed, arrowhead=empty, label="implements"];
+    CourierDelivery -> DeliveryStrategy [style=dashed, arrowhead=empty, label="implements"];
+    ExpressDelivery -> DeliveryStrategy [style=dashed, arrowhead=empty, label="implements"];
+    
+    DeliveryFactory -> DeliveryStrategy [label="creates"];
+    DeliveryFactory -> DeliveryType [label="uses"];
+}
